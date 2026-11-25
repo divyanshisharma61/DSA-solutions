@@ -1,18 +1,20 @@
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
+        int n = matrix.size();
+        int m = matrix[0].size();
 
-        int row = matrix.size();
-        int col = matrix[0].size();
         int start = 0;
-        int end = (row*col)-1;
+        int end = n*m-1;
+
         while(start<=end){
-            int mid = start +(end-start)/2;
-            int currElement = matrix[mid /col][mid%col];
-            if(currElement == target){
+            int mid = start+(end-start)/2;
+            int row_index = mid/m;
+            int col_index = mid%m;
+            if(matrix[row_index][col_index]==target){
                 return true;
             }
-            else if(currElement<target){
+            else if(matrix[row_index][col_index]<target){
                 start = mid+1;
 
             }
@@ -20,10 +22,7 @@ public:
                 end = mid-1;
             }
         }
+
         return false;
-
-        
-
-        
     }
 };
